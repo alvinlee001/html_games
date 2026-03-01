@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deployment Pipeline of Doom</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <header>
+            <h1>Deployment Pipeline of Doom</h1>
+            <div id="timer">60:00</div>
+        </header>
+        <main id="main-content">
+            <div id="story">
+                <h2>Mission Briefing</h2>
+                <p>It's launch day for our new flagship product, "Phoenix." Moments before the global launch, the automated deployment pipeline has failed. A cryptic message flashes on the monitor, left by a hacker from our rival, "Serpent Corp."</p>
+                <p>They've locked the system and created a series of challenges to test our team's worth. We have <strong>60 minutes</strong> to work through their puzzles, find the manual override key, and deploy Phoenix before the press conference begins. The fate of the company is in your hands.</p>
+                <button id="start-button">Begin</button>
+            </div>
+
+            <div id="puzzles-container" class="hidden">
+                <!-- Puzzle 1: The Corrupted Log File -->
+                <div id="puzzle-1" class="puzzle">
+                    <h3>Level 1: The Corrupted Log</h3>
+                    <p>The build log is a mess. Find the hidden message within the chaos.</p>
+                    <div class="code-block">
+                        <p>ERROR: Build failed at stage [3/5]: Compilation error in module 'core-auth'.</p>
+                        <p>... [thousands of lines of irrelevant errors] ...</p>
+                        <p>INFO: The key is not in the obvious place. It's encoded in the noise.</p>
+                        <p>DATA: <span id="encoded-string">VGhlIHBhc3N3b3JkIGlzICJnaXRjb21taXQxMjMi</span></p>
+                        <p>... [more errors] ...</p>
+                    </div>
+                    <input type="text" id="puzzle-1-input" placeholder="Enter the decoded password">
+                    <button onclick="checkPuzzle1()">Submit</button>
+                </div>
+
+                <!-- Puzzle 2: The Corrupted JSON -->
+                <div id="puzzle-2" class="puzzle hidden">
+                    <h3>Level 2: The Corrupted JSON</h3>
+                    <p>The password was a git hash! We've checked it out and found a corrupted JSON file. Fix the syntax to find the next clue.</p>
+                    <div class="code-block" id="json-puzzle">
+                        <pre>
+{
+    "metadata": {
+        "author": "Serpent Corp Hacker",
+        "timestamp": "2026-02-28T10:30:00Z"
+    },
+    "files": [
+        {"name": "app.js", "status": "corrupted"},
+        {"name": "config.json", "status": "locked"}
+    ],
+    "nextClue": "Find the element with the ID 'hidden-gem' in the DOM"
+}
+                        </pre>
+                    </div>
+                    <p>The corrected clue is your password.</p>
+                    <input type="text" id="puzzle-2-input" placeholder="Enter the clue">
+                    <button onclick="checkPuzzle2()">Submit</button>
+                </div>
+
+                <!-- Puzzle 3: The CSS Selector Challenge -->
+                <div id="puzzle-3" class="puzzle hidden">
+                    <h3>Level 3: The CSS Selector</h3>
+                    <p>The clue points to a hidden element. Find its content. You might need to use your browser's developer tools to inspect the page.</p>
+                    <div class="code-block">
+                        <p>What is the secret code hidden in the element with the ID "hidden-gem"?</p>
+                        <!-- The actual hidden element -->
+                        <div id="hidden-gem" style="display: none;">CSS-MASTER</div>
+                    </div>
+                    <input type="text" id="puzzle-3-input" placeholder="Enter the secret code">
+                    <button onclick="checkPuzzle3()">Submit</button>
+                </div>
+
+                <!-- Puzzle 4: The Server Logic Puzzle -->
+                <div id="puzzle-4" class="puzzle hidden">
+                    <h3>Level 4: The Server Logic</h3>
+                    <p>The code led to the server control panel, but there's a logic bomb! To disarm it, you must determine which server is the correct one to reboot based on these rules:</p>
+                    <div class="code-block">
+                        <p>1. There are 5 servers: Apollo, Hermes, Zeus, Poseidon, Ares.</p>
+                        <p>2. The correct server is NOT next to Apollo.</p>
+                        <p>3. Ares is two spots away from Zeus.</p>
+                        <p>4. Hermes is the first server in the line.</p>
+                        <p>5. The correct server's name has more than 4 letters.</p>
+                    </div>
+                    <input type="text" id="puzzle-4-input" placeholder="Enter the server name">
+                    <button onclick="checkPuzzle4()">Submit</button>
+                </div>
+
+                <!-- Puzzle 5: The Final Override -->
+                <div id="puzzle-5" class="puzzle hidden">
+                    <h3>Level 5: The Final Override</h3>
+                    <p>You've identified the server! Now you have access to the final override script. To activate the manual deployment, you must enter the correct sequence of line numbers to comment out, separated by commas (e.g., 1,2,3).</p>
+                    <div class="code-block">
+                        <pre>
+1: // Final Override Script
+2: if (user.hasPermission('admin')) {
+3:     initiate_deployment();
+4: } else {
+5:     // Serpent Corp's trap!
+6:     delete_all_files();
+7:     trigger_alarm();
+8: }
+                        </pre>
+                    </div>
+                    <input type="text" id="puzzle-5-input" placeholder="e.g., 1,2,3">
+                    <button onclick="checkPuzzle5()">Submit</button>
+                </div>
+
+                <!-- Final Screen -->
+                <div id="final-screen" class="hidden">
+                    <h2>Deployment Successful!</h2>
+                    <p>You found the manual override key! The Phoenix project is deployed, and the launch is a massive success. You saved the company!</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+

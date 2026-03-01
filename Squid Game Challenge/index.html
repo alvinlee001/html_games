@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Squid Game Challenge - 456 Billion Won</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Invitation Screen -->
+        <div id="invitation-screen" class="screen active">
+            <div class="invitation-content">
+                <div class="card-flip">
+                    <div class="card-front">
+                        <div class="symbol">○</div>
+                        <div class="symbol">△</div>
+                        <div class="symbol">□</div>
+                    </div>
+                </div>
+
+                <h1 class="invitation-title">You Have Been Invited</h1>
+                <p class="invitation-text">A once in a lifetime opportunity awaits...</p>
+
+                <div class="invitation-details">
+                    <p class="detail-line">📍 Location: <span class="blur">████████</span></p>
+                    <p class="detail-line">💰 Prize: <span class="prize-amount">₩45.6 Billion</span></p>
+                    <p class="detail-line">🎮 Games: <span>6 Children's Games</span></p>
+                    <p class="detail-line">⏱️ Time Limit: <span>30 minutes</span></p>
+                </div>
+
+                <div class="warning-box">
+                    <p>⚠️ WARNING: Each failed game has consequences</p>
+                    <p class="small-text">By proceeding, you accept the rules of the game</p>
+                </div>
+
+                <button id="accept-invitation" class="accept-btn">Accept Invitation</button>
+            </div>
+        </div>
+
+        <!-- Briefing Screen -->
+        <div id="briefing-screen" class="screen">
+            <div class="briefing-content">
+                <div class="masked-man">
+                    <div class="mask">□</div>
+                </div>
+
+                <h2 class="briefing-title">Welcome to the Games</h2>
+
+                <div class="rules-box">
+                    <h3>Rules:</h3>
+                    <ol class="rules-list">
+                        <li>Players will compete in 6 games</li>
+                        <li>Each game is based on traditional children's games</li>
+                        <li>Failure to complete a game results in elimination</li>
+                        <li>Three strikes and you're out - permanently</li>
+                        <li>Complete all games to win ₩45.6 Billion</li>
+                        <li>You have 30 minutes total - the clock is always running</li>
+                    </ol>
+                </div>
+
+                <div class="player-info">
+                    <div class="player-card">
+                        <span class="player-number">Player #456</span>
+                        <div class="lives-display">
+                            <span class="lives-label">Lives Remaining:</span>
+                            <div class="lives-hearts">
+                                <span class="heart">♥</span>
+                                <span class="heart">♥</span>
+                                <span class="heart">♥</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="piggy-bank">
+                    <div class="bank-icon">🐷</div>
+                    <div class="bank-text">Current Prize Pool:</div>
+                    <div class="bank-amount" id="prize-pool">₩0</div>
+                </div>
+
+                <button id="start-games" class="game-btn">Start Games</button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="header-left">
+                    <div class="game-number">
+                        Game <span id="current-game">1</span>/6
+                    </div>
+                    <div class="lives-indicator">
+                        <span id="lives-display">♥ ♥ ♥</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="timer-box">
+                        <span class="timer-label">Time Remaining</span>
+                        <span id="game-timer" class="timer-value">30:00</span>
+                    </div>
+                    <div class="prize-tracker">
+                        <span class="prize-label">Prize Pool</span>
+                        <span id="current-prize" class="prize-value">₩0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="game-content" class="game-content">
+                <!-- Game content loaded dynamically -->
+            </div>
+        </div>
+
+        <!-- Result Screen (Win/Lose) -->
+        <div id="result-screen" class="screen">
+            <div class="result-content">
+                <div id="result-icon" class="result-icon"></div>
+                <h1 id="result-title" class="result-title"></h1>
+                <div id="result-message" class="result-message"></div>
+
+                <div class="final-stats">
+                    <div class="stat-box">
+                        <span class="stat-label">Games Completed</span>
+                        <span class="stat-value" id="games-completed">0/6</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Lives Remaining</span>
+                        <span class="stat-value" id="final-lives">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Time Taken</span>
+                        <span class="stat-value" id="time-taken">00:00</span>
+                    </div>
+                    <div class="stat-box prize-stat">
+                        <span class="stat-label">Prize Won</span>
+                        <span class="stat-value" id="final-prize">₩0</span>
+                    </div>
+                </div>
+
+                <div class="final-actions">
+                    <button class="game-btn" onclick="location.reload()">Play Again</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="background-music" loop>
+        <!-- Background music would go here -->
+    </audio>
+
+    <script src="games.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

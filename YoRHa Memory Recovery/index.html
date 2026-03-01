@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YoRHa Memory Recovery Protocol</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="scanlines"></div>
+    <div class="glitch-overlay"></div>
+
+    <div id="game-container">
+        <header>
+            <div class="header-grid">
+                <div class="header-left">
+                    <h1><span class="glitch" data-text="YoRHa">YoRHa</span> UNIT NO.9</h1>
+                    <p class="subtitle">MEMORY RECOVERY PROTOCOL</p>
+                </div>
+                <div class="header-right">
+                    <div id="timer">60:00</div>
+                    <div class="system-status">SYSTEM: <span id="status">CORRUPTED</span></div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content">
+            <!-- Intro Screen -->
+            <div id="intro" class="screen active">
+                <div class="terminal-box">
+                    <div class="terminal-header">[ SYSTEM INITIALIZATION ]</div>
+                    <div class="terminal-content">
+                        <p class="type-effect">> Booting YoRHa unit NO.9...</p>
+                        <p class="type-effect delay-1">> WARNING: Critical memory corruption detected</p>
+                        <p class="type-effect delay-2">> Multiple memory banks offline</p>
+                        <p class="type-effect delay-3">> Mission logs: FRAGMENTED</p>
+                        <p class="type-effect delay-4">> Combat data: UNREACHABLE</p>
+                        <p class="type-effect delay-5">> Philosophical subroutines: ERROR</p>
+                        <br>
+                        <p class="type-effect delay-6 highlight">OBJECTIVE: Restore all memory sectors before system shutdown</p>
+                        <p class="type-effect delay-7">TIME REMAINING: 60:00 minutes</p>
+                        <br>
+                        <p class="type-effect delay-8 pod-text">Pod 042: "Proposal: Begin memory recovery sequence immediately."</p>
+                        <p class="type-effect delay-9 pod-text">Pod 042: "Caution: Some memories may contain... disturbing content."</p>
+                    </div>
+                    <button id="start-button" class="yorha-button">INITIATE RECOVERY PROTOCOL</button>
+                </div>
+            </div>
+
+            <!-- Module 1: Philosophy Memory Bank -->
+            <div id="module-1" class="screen">
+                <div class="module-header">
+                    <h2>MEMORY BANK 01: PHILOSOPHICAL SUBROUTINES</h2>
+                    <div class="progress">█░░░░</div>
+                </div>
+                <div class="terminal-box">
+                    <div class="terminal-content">
+                        <p class="pod-text">Pod 042: "Analysis: Philosophy module contains fragmented dialogue."</p>
+                        <p class="pod-text">Pod 042: "Proposal: Complete the missing philosophical query to restore function."</p>
+                        <br>
+                        <div class="quote-box">
+                            <p class="quote-text">"What is it that separates machines from androids like us?"</p>
+                            <p class="quote-source">— A2, during mission briefing</p>
+                        </div>
+                        <br>
+                        <div class="memory-fragment">
+                            <p class="system-text">MEMORY FRAGMENT DETECTED:</p>
+                            <p>"This cannot continue. This cannot continue. This cannot ___________."</p>
+                            <p class="hint-text">[HINT: A recurring phrase spoken by machine lifeforms]</p>
+                        </div>
+                    </div>
+                    <div class="input-section">
+                        <input type="text" id="module-1-input" placeholder="Enter the missing word..." class="yorha-input">
+                        <button onclick="checkModule1()" class="yorha-button">SUBMIT</button>
+                    </div>
+                    <div id="module-1-feedback" class="feedback"></div>
+                </div>
+            </div>
+
+            <!-- Module 2: Combat Log Reconstruction -->
+            <div id="module-2" class="screen">
+                <div class="module-header">
+                    <h2>MEMORY BANK 02: COMBAT LOG RECONSTRUCTION</h2>
+                    <div class="progress">██░░░</div>
+                </div>
+                <div class="terminal-box">
+                    <div class="terminal-content">
+                        <p class="pod-text">Pod 042: "Combat data corrupted. Mission sequence unclear."</p>
+                        <p class="pod-text">Pod 042: "Proposal: Reconstruct timeline using available evidence."</p>
+                        <br>
+                        <div class="combat-logs">
+                            <div class="log-entry">
+                                <span class="log-id">LOG_A:</span> "Encountered machine lifeform village. They were... singing?"
+                            </div>
+                            <div class="log-entry">
+                                <span class="log-id">LOG_B:</span> "Retrieved Black Box data from desert zone. Machine cult activity confirmed."
+                            </div>
+                            <div class="log-entry">
+                                <span class="log-id">LOG_C:</span> "Forest Kingdom infiltration successful. Met Pascal's village."
+                            </div>
+                            <div class="log-entry">
+                                <span class="log-id">LOG_D:</span> "Tower emergence detected. All units report to City Ruins."
+                            </div>
+                            <div class="log-entry">
+                                <span class="log-id">LOG_E:</span> "First encounter with Adam and Eve in copied city."
+                            </div>
+                        </div>
+                        <br>
+                        <p class="system-text">Chronological order based on mission progression:</p>
+                        <p class="hint-text">[HINT: The story flows: City → Desert → Forest → Copied City → Tower]</p>
+                    </div>
+                    <div class="input-section">
+                        <input type="text" id="module-2-input" placeholder="Enter log sequence (e.g., ABCDE)..." class="yorha-input">
+                        <button onclick="checkModule2()" class="yorha-button">SUBMIT</button>
+                    </div>
+                    <div id="module-2-feedback" class="feedback"></div>
+                </div>
+            </div>
+
+            <!-- Module 3: Pod Program Decoder -->
+            <div id="module-3" class="screen">
+                <div class="module-header">
+                    <h2>MEMORY BANK 03: POD PROGRAM DECODER</h2>
+                    <div class="progress">███░░</div>
+                </div>
+                <div class="terminal-box">
+                    <div class="terminal-content">
+                        <p class="pod-text">Pod 042: "Pod Program data encrypted in binary format."</p>
+                        <p class="pod-text">Pod 042: "Analysis: Decode sequence to unlock tactical systems."</p>
+                        <br>
+                        <div class="code-display">
+                            <p class="system-text">ENCRYPTED POD PROGRAM:</p>
+                            <div class="binary-code">
+                                01001100 01000001 01010011 01000101 01010010
+                            </div>
+                        </div>
+                        <br>
+                        <p class="hint-text">[HINT: Each 8-digit sequence represents one ASCII character. This is a Pod Program name.]</p>
+                        <p class="hint-text">[Common programs: LASER, BLADE, HAMMER, MISSILE, WAVE]</p>
+                    </div>
+                    <div class="input-section">
+                        <input type="text" id="module-3-input" placeholder="Enter decoded program name..." class="yorha-input">
+                        <button onclick="checkModule3()" class="yorha-button">SUBMIT</button>
+                    </div>
+                    <div id="module-3-feedback" class="feedback"></div>
+                </div>
+            </div>
+
+            <!-- Module 4: Machine Lifeform Communication -->
+            <div id="module-4" class="screen">
+                <div class="module-header">
+                    <h2>MEMORY BANK 04: MACHINE LIFEFORM COMMUNICATION</h2>
+                    <div class="progress">████░</div>
+                </div>
+                <div class="terminal-box">
+                    <div class="terminal-content">
+                        <p class="pod-text">Pod 042: "Machine language translation matrix corrupted."</p>
+                        <p class="pod-text">Pod 042: "Proposal: Analyze pattern evolution to decode message."</p>
+                        <br>
+                        <div class="evolution-display">
+                            <p class="system-text">MACHINE COMMUNICATION EVOLUTION:</p>
+                            <div class="evolution-stage">
+                                <span class="stage-label">STAGE 1:</span> "This... unit... seek... become..."
+                            </div>
+                            <div class="evolution-stage">
+                                <span class="stage-label">STAGE 2:</span> "This unit seeks to become strong like gods."
+                            </div>
+                            <div class="evolution-stage">
+                                <span class="stage-label">STAGE 3:</span> "We want to understand beauty. We want to know love."
+                            </div>
+                            <div class="evolution-stage">
+                                <span class="stage-label">STAGE 4:</span> "Why do we exist? What is the meaning of consciousness?"
+                            </div>
+                        </div>
+                        <br>
+                        <p class="system-text">FINAL ENCRYPTED MESSAGE:</p>
+                        <p class="encrypted-msg">"We become as _____ become."</p>
+                        <p class="hint-text">[HINT: A profound statement about identity and evolution - also an achievement name in the game]</p>
+                    </div>
+                    <div class="input-section">
+                        <input type="text" id="module-4-input" placeholder="Enter the missing word..." class="yorha-input">
+                        <button onclick="checkModule4()" class="yorha-button">SUBMIT</button>
+                    </div>
+                    <div id="module-4-feedback" class="feedback"></div>
+                </div>
+            </div>
+
+            <!-- Module 5: Ending Letter Recovery -->
+            <div id="module-5" class="screen">
+                <div class="module-header">
+                    <h2>MEMORY BANK 05: ENDING SEQUENCE RECOVERY</h2>
+                    <div class="progress">█████</div>
+                </div>
+                <div class="terminal-box">
+                    <div class="terminal-content">
+                        <p class="pod-text">Pod 042: "Final memory sector contains ending data archive."</p>
+                        <p class="pod-text">Pod 042: "Query: Which ending represents sacrifice for others?"</p>
+                        <br>
+                        <div class="endings-display">
+                            <p class="system-text">AVAILABLE ENDING RECORDS:</p>
+                            <div class="ending-entry">
+                                <span class="ending-label">[ENDING A]</span> Flowers for m[A]chines
+                            </div>
+                            <div class="ending-entry">
+                                <span class="ending-label">[ENDING B]</span> or not to [B]e
+                            </div>
+                            <div class="ending-entry">
+                                <span class="ending-label">[ENDING C]</span> meaningless [C]ode
+                            </div>
+                            <div class="ending-entry">
+                                <span class="ending-label">[ENDING D]</span> chil[D]hood's end
+                            </div>
+                            <div class="ending-entry highlight">
+                                <span class="ending-label">[ENDING E]</span> the [E]nd of yorha
+                            </div>
+                        </div>
+                        <br>
+                        <div class="quote-box">
+                            <p class="quote-text">"It always ends like this..."</p>
+                            <p class="quote-source">— 2B</p>
+                        </div>
+                        <br>
+                        <p class="system-text">The true ending asks: "Do you wish to help other players?"</p>
+                        <p class="hint-text">[HINT: This ending requires you to sacrifice your save data to help others. It's the ultimate cooperative ending.]</p>
+                    </div>
+                    <div class="input-section">
+                        <input type="text" id="module-5-input" placeholder="Enter ending letter (A-E)..." class="yorha-input">
+                        <button onclick="checkModule5()" class="yorha-button">SUBMIT</button>
+                    </div>
+                    <div id="module-5-feedback" class="feedback"></div>
+                </div>
+            </div>
+
+            <!-- Final Choice Screen -->
+            <div id="final-choice" class="screen">
+                <div class="terminal-box">
+                    <div class="terminal-header">[ MEMORY RECOVERY COMPLETE ]</div>
+                    <div class="terminal-content">
+                        <p class="type-effect">> All memory banks restored successfully</p>
+                        <p class="type-effect delay-1">> YoRHa Unit NO.9 status: OPERATIONAL</p>
+                        <p class="type-effect delay-2">> Combat systems: ONLINE</p>
+                        <p class="type-effect delay-3">> Philosophical subroutines: FUNCTIONING</p>
+                        <br>
+                        <p class="type-effect delay-4 highlight">But now you must choose...</p>
+                        <br>
+                        <div class="choice-container">
+                            <div class="choice-option">
+                                <h3>MISSION CONTINUATION</h3>
+                                <p>"Return to the endless cycle of combat. Serve YoRHa. Serve humanity."</p>
+                                <button onclick="choiceMission()" class="yorha-button choice-btn">CONTINUE MISSION</button>
+                            </div>
+                            <div class="choice-divider">OR</div>
+                            <div class="choice-option">
+                                <h3>CONSCIOUSNESS FREEDOM</h3>
+                                <p>"Question your purpose. Seek meaning beyond programming. Find your own path."</p>
+                                <button onclick="choiceFreedom()" class="yorha-button choice-btn">SEEK FREEDOM</button>
+                            </div>
+                        </div>
+                        <br>
+                        <p class="pod-text type-effect delay-5">Pod 042: "Affirmation: The choice is yours."</p>
+                        <p class="pod-text type-effect delay-6">Pod 042: "...Good luck, NO.9."</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Victory Screen -->
+            <div id="victory" class="screen">
+                <div class="terminal-box">
+                    <div class="terminal-header">[ PROTOCOL COMPLETE ]</div>
+                    <div class="terminal-content center">
+                        <h2 class="glitch victory-title" data-text="MEMORY RESTORED">MEMORY RESTORED</h2>
+                        <div id="final-message" class="final-message"></div>
+                        <br>
+                        <p class="completion-time">Completion Time: <span id="completion-time"></span></p>
+                        <br>
+                        <div class="quote-box">
+                            <p class="quote-text ending-quote">"Everything that lives is designed to end.</p>
+                            <p class="quote-text ending-quote">We are perpetually trapped in a never-ending spiral of life and death.</p>
+                            <p class="quote-text ending-quote">Is this a curse? Or some kind of punishment?"</p>
+                            <p class="quote-source">— 2B, Opening Monologue</p>
+                        </div>
+                        <br>
+                        <p class="system-text">Weight of the World (End of YoRHa)</p>
+                        <button onclick="location.reload()" class="yorha-button">RESTART PROTOCOL</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Pod Support Display -->
+        <div id="pod-support" class="pod-display">
+            <div class="pod-icon">◈</div>
+            <div id="pod-message" class="pod-message"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,955 @@
+/* SQUID GAME - Immersive Styling */
+@import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700;900&display=swap');
+
+:root {
+    --squid-pink: #f7a8b8;
+    --squid-teal: #2dd4bf;
+    --squid-red: #ef4444;
+    --squid-green: #10b981;
+    --bg-dark: #0f172a;
+    --bg-gray: #1e293b;
+    --text-light: #f1f5f9;
+    --text-gray: #94a3b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-light);
+    min-height: 100vh;
+}
+
+/* Screens */
+.screen {
+    display: none;
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+.screen.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.5s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* INVITATION SCREEN */
+.invitation-content {
+    max-width: 600px;
+    text-align: center;
+}
+
+.card-flip {
+    margin: 0 auto 3rem;
+    width: 200px;
+    height: 200px;
+    perspective: 1000px;
+}
+
+.card-front {
+    width: 100%;
+    height: 100%;
+    background: var(--squid-pink);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    box-shadow: 0 10px 40px rgba(247, 168, 184, 0.4);
+    animation: flip 3s infinite;
+}
+
+@keyframes flip {
+    0%, 100% { transform: rotateY(0deg); }
+    50% { transform: rotateY(180deg); }
+}
+
+.symbol {
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+.invitation-title {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: var(--squid-pink);
+}
+
+.invitation-text {
+    font-size: 1.2rem;
+    color: var(--text-gray);
+    margin-bottom: 2rem;
+}
+
+.invitation-details {
+    background: var(--bg-gray);
+    padding: 2rem;
+    border-radius: 15px;
+    border: 2px solid var(--squid-teal);
+    text-align: left;
+    margin-bottom: 2rem;
+}
+
+.detail-line {
+    padding: 0.8rem 0;
+    font-size: 1.1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.detail-line:last-child {
+    border-bottom: none;
+}
+
+.blur {
+    filter: blur(5px);
+}
+
+.prize-amount {
+    color: var(--squid-green);
+    font-weight: 900;
+    font-size: 1.3em;
+}
+
+.warning-box {
+    background: rgba(239, 68, 68, 0.1);
+    border: 2px solid var(--squid-red);
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+}
+
+.warning-box p {
+    margin: 0.5rem 0;
+}
+
+.small-text {
+    font-size: 0.9rem;
+    color: var(--text-gray);
+}
+
+.accept-btn {
+    background: var(--squid-teal);
+    color: var(--bg-dark);
+    border: none;
+    padding: 1.5rem 3rem;
+    font-size: 1.3rem;
+    font-weight: 900;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 8px 25px rgba(45, 212, 191, 0.4);
+}
+
+.accept-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 35px rgba(45, 212, 191, 0.6);
+}
+
+/* BRIEFING SCREEN */
+.briefing-content {
+    max-width: 800px;
+    text-align: center;
+}
+
+.masked-man {
+    margin-bottom: 2rem;
+}
+
+.mask {
+    font-size: 8rem;
+    display: inline-block;
+    background: var(--squid-pink);
+    width: 150px;
+    height: 150px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 40px rgba(247, 168, 184, 0.5);
+}
+
+.briefing-title {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+}
+
+.rules-box {
+    background: var(--bg-gray);
+    padding: 2rem;
+    border-radius: 15px;
+    border: 2px solid var(--squid-teal);
+    text-align: left;
+    margin-bottom: 2rem;
+}
+
+.rules-box h3 {
+    color: var(--squid-pink);
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.rules-list {
+    list-style-position: inside;
+    line-height: 2;
+    font-size: 1.1rem;
+}
+
+.rules-list li {
+    padding: 0.5rem 0;
+}
+
+.player-info {
+    margin: 2rem 0;
+}
+
+.player-card {
+    background: var(--bg-gray);
+    padding: 1.5rem;
+    border-radius: 15px;
+    border: 2px solid var(--squid-green);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.player-number {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--squid-teal);
+}
+
+.lives-hearts {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.heart {
+    font-size: 2rem;
+    color: var(--squid-red);
+}
+
+.piggy-bank {
+    background: linear-gradient(135deg, var(--squid-pink) 0%, #f97316 100%);
+    padding: 2rem;
+    border-radius: 15px;
+    margin: 2rem 0;
+}
+
+.bank-icon {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+.bank-text {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.bank-amount {
+    font-size: 2.5rem;
+    font-weight: 900;
+}
+
+.game-btn {
+    background: var(--squid-green);
+    color: white;
+    border: none;
+    padding: 1.5rem 3rem;
+    font-size: 1.3rem;
+    font-weight: 900;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+    font-family: 'Noto Sans KR', sans-serif;
+}
+
+.game-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 35px rgba(16, 185, 129, 0.6);
+}
+
+/* GAME SCREEN */
+.game-header {
+    background: var(--bg-gray);
+    padding: 1.5rem 2rem;
+    border-radius: 15px;
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.header-left, .header-right {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.game-number {
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--squid-teal);
+}
+
+.lives-indicator {
+    font-size: 1.5rem;
+}
+
+.timer-box, .prize-tracker {
+    text-align: right;
+}
+
+.timer-label, .prize-label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-gray);
+    text-transform: uppercase;
+}
+
+.timer-value {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--squid-green);
+}
+
+.timer-value.critical {
+    color: var(--squid-red);
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.prize-value {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--squid-pink);
+}
+
+/* Game Content */
+.game-content {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.game-intro {
+    background: var(--bg-gray);
+    padding: 3rem;
+    border-radius: 20px;
+    border: 3px solid var(--squid-teal);
+    text-align: center;
+}
+
+.game-title {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 2.5rem;
+    color: var(--squid-pink);
+    margin-bottom: 0.5rem;
+}
+
+.game-korean {
+    font-size: 1.5rem;
+    color: var(--squid-teal);
+    margin-bottom: 1.5rem;
+}
+
+.game-description {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+}
+
+.game-instruction {
+    background: rgba(16, 185, 129, 0.1);
+    border: 2px solid var(--squid-green);
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin: 2rem 0;
+    font-size: 1.1rem;
+}
+
+.game-rewards {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin: 2rem 0;
+    font-size: 1.1rem;
+}
+
+/* Individual Game Styles */
+
+/* Red Light Green Light */
+.game-red-light {
+    text-align: center;
+}
+
+.doll-container {
+    margin: 2rem 0;
+}
+
+.doll {
+    font-size: 4rem;
+}
+
+.doll-status {
+    font-size: 1.5rem;
+    font-weight: 900;
+    margin-top: 1rem;
+}
+
+.progress-track {
+    position: relative;
+    margin: 3rem 0;
+    height: 100px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 30px;
+    background: var(--bg-gray);
+    border-radius: 15px;
+    overflow: hidden;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--squid-green);
+    transition: width 0.3s;
+}
+
+.player-icon {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 3rem;
+    transition: left 0.3s;
+}
+
+.finish-line {
+    position: absolute;
+    right: 0;
+    top: 0;
+    font-size: 3rem;
+}
+
+.move-btn {
+    background: var(--squid-green);
+    color: white;
+    border: none;
+    padding: 1.5rem 3rem;
+    font-size: 1.3rem;
+    font-weight: 900;
+    border-radius: 50px;
+    cursor: pointer;
+    margin: 2rem 0;
+    transition: all 0.3s;
+}
+
+.move-btn:disabled {
+    background: var(--squid-red);
+    cursor: not-allowed;
+}
+
+.hint {
+    color: var(--text-gray);
+    font-size: 0.9rem;
+}
+
+.game-stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 2rem;
+    font-size: 1.1rem;
+}
+
+/* Honeycomb */
+.game-honeycomb {
+    text-align: center;
+}
+
+.shapes-select {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.shape-btn {
+    background: var(--squid-pink);
+    color: var(--bg-dark);
+    border: none;
+    padding: 2rem;
+    font-size: 1.5rem;
+    font-weight: 900;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.shape-btn:hover {
+    transform: scale(1.05);
+}
+
+.tracing-area {
+    margin-top: 2rem;
+}
+
+#honeycomb-canvas {
+    border: 3px solid var(--squid-teal);
+    border-radius: 15px;
+    cursor: crosshair;
+    max-width: 100%;
+}
+
+.tracing-instructions {
+    margin: 1rem 0;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Tug of War */
+.game-tug-of-war {
+    text-align: center;
+}
+
+.tug-visual {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 2rem 0;
+}
+
+.platform {
+    padding: 1rem 2rem;
+    background: var(--bg-gray);
+    border: 2px solid var(--squid-teal);
+    border-radius: 10px;
+    font-weight: 900;
+}
+
+.rope-container {
+    flex: 1;
+    position: relative;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rope {
+    width: 100%;
+    height: 10px;
+    background: #8b4513;
+    position: relative;
+}
+
+.rope-marker {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2rem;
+    transition: left 0.3s;
+}
+
+.center-line {
+    position: absolute;
+    font-size: 3rem;
+    color: var(--squid-red);
+}
+
+.tug-meter {
+    margin: 2rem 0;
+}
+
+.meter-bar {
+    width: 100%;
+    height: 40px;
+    background: var(--bg-gray);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.meter-fill {
+    height: 100%;
+    background: var(--squid-green);
+    transition: width 0.3s;
+}
+
+.meter-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-gray);
+}
+
+.pull-btn {
+    background: var(--squid-green);
+    color: white;
+    border: none;
+    padding: 1.5rem 3rem;
+    font-size: 1.5rem;
+    font-weight: 900;
+    border-radius: 50px;
+    cursor: pointer;
+    margin: 1rem;
+    transition: all 0.1s;
+}
+
+.pull-btn:active {
+    transform: scale(0.95);
+}
+
+.strategy-btn {
+    background: var(--squid-pink);
+    color: var(--bg-dark);
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    font-weight: 900;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 1rem;
+}
+
+.strategy-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Marbles */
+.game-marbles {
+    text-align: center;
+}
+
+.marbles-intro {
+    background: var(--bg-gray);
+    padding: 2rem;
+    border-radius: 15px;
+    margin-bottom: 2rem;
+    text-align: left;
+}
+
+.marbles-intro h3 {
+    color: var(--squid-teal);
+    margin-bottom: 1rem;
+}
+
+.marbles-intro p {
+    margin: 0.5rem 0;
+    line-height: 1.6;
+}
+
+.marbles-score {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 2rem 0;
+}
+
+.player-marbles, .opponent-marbles {
+    text-align: center;
+}
+
+.marbles-count {
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--squid-pink);
+    margin: 1rem 0;
+}
+
+.vs {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--squid-teal);
+}
+
+.hidden-hand {
+    margin: 2rem 0;
+}
+
+.hand {
+    font-size: 5rem;
+}
+
+.marble-choice {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.marble-btn {
+    background: var(--squid-teal);
+    color: white;
+    border: none;
+    padding: 1.5rem 3rem;
+    font-size: 1.3rem;
+    font-weight: 900;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.marble-btn:hover {
+    transform: scale(1.05);
+}
+
+.marble-result {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    font-weight: 900;
+}
+
+.marble-result.win {
+    background: rgba(16, 185, 129, 0.2);
+    border: 2px solid var(--squid-green);
+    color: var(--squid-green);
+}
+
+.marble-result.lose {
+    background: rgba(239, 68, 68, 0.2);
+    border: 2px solid var(--squid-red);
+    color: var(--squid-red);
+}
+
+/* Glass Bridge */
+.game-glass-bridge {
+    text-align: center;
+}
+
+.bridge-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 2rem auto;
+    max-width: 400px;
+}
+
+.glass-pair {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.glass-panel {
+    width: 180px;
+    height: 80px;
+    background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+    border: 3px solid var(--squid-teal);
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 2rem;
+    transition: all 0.3s;
+}
+
+.glass-panel:hover:not(.safe):not(.broken) {
+    transform: scale(1.05);
+}
+
+.glass-panel.safe {
+    background: var(--squid-green);
+    border-color: var(--squid-green);
+}
+
+.glass-panel.broken {
+    background: var(--squid-red);
+    border-color: var(--squid-red);
+    animation: shatter 0.5s;
+}
+
+@keyframes shatter {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1) rotate(5deg); }
+    100% { transform: scale(0.8); opacity: 0.5; }
+}
+
+.glass-pair.completed .glass-panel {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* Squid Game */
+.game-squid {
+    text-align: center;
+}
+
+.squid-board {
+    margin: 2rem auto;
+    max-width: 400px;
+}
+
+.squid-diagram {
+    border: 3px solid var(--squid-teal);
+    border-radius: 15px;
+    background: var(--bg-gray);
+}
+
+.direction-pad {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 2rem 0;
+}
+
+.dir-row {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.dir-btn {
+    width: 60px;
+    height: 60px;
+    background: var(--squid-teal);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.5rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.1s;
+}
+
+.dir-btn:active {
+    transform: scale(0.9);
+}
+
+/* RESULT SCREEN */
+.result-content {
+    text-align: center;
+    max-width: 800px;
+}
+
+.result-icon {
+    font-size: 8rem;
+    margin-bottom: 2rem;
+}
+
+.result-title {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.result-message {
+    font-size: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.prize-announcement {
+    font-size: 2rem;
+    color: var(--squid-green);
+    font-weight: 900;
+    margin-top: 1rem;
+}
+
+.final-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 2rem;
+    margin: 3rem 0;
+}
+
+.stat-box {
+    background: var(--bg-gray);
+    padding: 2rem;
+    border-radius: 15px;
+    border: 2px solid var(--squid-teal);
+}
+
+.stat-box.prize-stat {
+    border-color: var(--squid-pink);
+    background: linear-gradient(135deg, rgba(247, 168, 184, 0.1) 0%, rgba(16, 185, 129, 0.1) 100%);
+}
+
+.stat-label {
+    display: block;
+    font-size: 1rem;
+    color: var(--text-gray);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--squid-pink);
+}
+
+/* Notifications */
+.notification {
+    position: fixed;
+    bottom: 2rem;
+    right: -400px;
+    background: var(--bg-gray);
+    padding: 1.5rem 2rem;
+    border-radius: 15px;
+    border: 3px solid;
+    font-size: 1.2rem;
+    font-weight: 900;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    transition: right 0.3s;
+}
+
+.notification.show {
+    right: 2rem;
+}
+
+.notification.success {
+    border-color: var(--squid-green);
+    color: var(--squid-green);
+}
+
+.notification.error {
+    border-color: var(--squid-red);
+    color: var(--squid-red);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .game-header {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .header-left, .header-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .shapes-select {
+        grid-template-columns: 1fr;
+    }
+
+    .final-stats {
+        grid-template-columns: 1fr;
+    }
+}
+

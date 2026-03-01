@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Murder at DevCon 2026</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Header -->
+        <header id="game-header">
+            <div class="header-content">
+                <h1>🔍 MURDER AT DEVCON 2026</h1>
+                <div class="header-info">
+                    <div class="timer-box">
+                        <span class="label">Time Remaining:</span>
+                        <span id="timer" class="timer">60:00</span>
+                    </div>
+                    <div class="clues-box">
+                        <span class="label">Clues Found:</span>
+                        <span id="clue-counter" class="counter">0/22</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Introduction Screen -->
+        <div id="intro-screen" class="screen active">
+            <div class="intro-content">
+                <div class="crime-scene-tape">⚠️ CRIME SCENE - DO NOT CROSS ⚠️</div>
+                <h2>CASE FILE: DEVCON 2026</h2>
+                <div class="case-file">
+                    <div class="case-header">CONFIDENTIAL - DETECTIVE EYES ONLY</div>
+                    <div class="case-body">
+                        <p class="timestamp"><strong>Date:</strong> February 28, 2026 | <strong>Time:</strong> 11:47 PM</p>
+                        <p class="location"><strong>Location:</strong> Grand Tech Hotel, San Francisco</p>
+                        <br>
+                        <p><strong>VICTIM:</strong> Dr. Marcus Chen (42)</p>
+                        <p><strong>Position:</strong> CEO of QuantumCore AI</p>
+                        <p><strong>Cause of Death:</strong> Poisoning (suspected cyanide in coffee)</p>
+                        <p><strong>Time of Death:</strong> Approximately 11:15 PM</p>
+                        <br>
+                        <p class="briefing"><strong>SITUATION:</strong></p>
+                        <p>Dr. Chen was found dead in his hotel suite during the final night of DevCon 2026, the world's largest developer conference. He was scheduled to announce a revolutionary AI breakthrough tomorrow morning.</p>
+                        <br>
+                        <p>Six individuals had access to his suite tonight. All have motives. All have alibis. One is lying.</p>
+                        <br>
+                        <p class="warning"><strong>⚠️ YOUR MISSION:</strong></p>
+                        <p>You have <strong>60 minutes</strong> before the killer escapes. Investigate the crime scene, interview suspects, collect evidence, and solve the murder.</p>
+                        <br>
+                        <p class="hint-text"><em>Remember: In murder mysteries, everything matters. Small details lead to big revelations.</em></p>
+                    </div>
+                </div>
+                <button id="start-investigation" class="primary-button">BEGIN INVESTIGATION</button>
+            </div>
+        </div>
+
+        <!-- Main Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="game-layout">
+                <!-- Left Panel: Navigation -->
+                <div class="nav-panel">
+                    <h3>📍 LOCATIONS</h3>
+                    <div class="nav-buttons">
+                        <button class="nav-btn active" data-room="suite">
+                            <span class="icon">🚪</span>
+                            <span class="text">Hotel Suite</span>
+                            <span class="clue-badge" id="suite-badge">0/6</span>
+                        </button>
+                        <button class="nav-btn" data-room="hallway">
+                            <span class="icon">🚶</span>
+                            <span class="text">Hallway</span>
+                            <span class="clue-badge" id="hallway-badge">0/4</span>
+                        </button>
+                        <button class="nav-btn" data-room="conference">
+                            <span class="icon">🎤</span>
+                            <span class="text">Conference Room</span>
+                            <span class="clue-badge" id="conference-badge">0/5</span>
+                        </button>
+                        <button class="nav-btn" data-room="lobby">
+                            <span class="icon">🏨</span>
+                            <span class="text">Hotel Lobby</span>
+                            <span class="clue-badge" id="lobby-badge">0/3</span>
+                        </button>
+                        <button class="nav-btn" data-room="suspects">
+                            <span class="icon">👥</span>
+                            <span class="text">Suspect Interviews</span>
+                            <span class="clue-badge" id="suspects-badge">0/6</span>
+                        </button>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button id="view-evidence" class="action-btn evidence-btn">
+                            📋 Evidence Board <span class="notification" id="evidence-notif">0</span>
+                        </button>
+                        <button id="make-accusation" class="action-btn accuse-btn">
+                            ⚖️ Make Accusation
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Center Panel: Room View -->
+                <div class="room-panel">
+                    <div id="room-content">
+                        <!-- Room content loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Right Panel: Inventory -->
+                <div class="inventory-panel">
+                    <h3>🔍 COLLECTED EVIDENCE</h3>
+                    <div id="evidence-list" class="evidence-container">
+                        <p class="empty-state">No evidence collected yet. Start investigating!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Evidence Board Modal -->
+        <div id="evidence-board-modal" class="modal">
+            <div class="modal-content large">
+                <button class="close-modal">&times;</button>
+                <h2>🔍 EVIDENCE BOARD</h2>
+                <div class="evidence-board">
+                    <div class="board-section">
+                        <h3>SUSPECTS</h3>
+                        <div id="suspects-grid" class="suspects-grid"></div>
+                    </div>
+                    <div class="board-section">
+                        <h3>TIMELINE</h3>
+                        <div id="timeline-view" class="timeline"></div>
+                    </div>
+                    <div class="board-section">
+                        <h3>KEY EVIDENCE</h3>
+                        <div id="key-evidence" class="key-evidence-grid"></div>
+                    </div>
+                    <div class="board-section full-width">
+                        <h3>CONNECTIONS</h3>
+                        <div id="connections-area" class="connections">
+                            <p class="hint-text">Drag evidence onto suspects to make connections...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Accusation Modal -->
+        <div id="accusation-modal" class="modal">
+            <div class="modal-content">
+                <button class="close-modal">&times;</button>
+                <h2>⚖️ MAKE YOUR ACCUSATION</h2>
+                <p class="warning-text">⚠️ Choose carefully. You only get ONE chance!</p>
+                <div class="accusation-form">
+                    <div class="form-group">
+                        <label>Who killed Dr. Marcus Chen?</label>
+                        <select id="killer-select" class="form-select">
+                            <option value="">-- Select Suspect --</option>
+                            <option value="sarah">Sarah Martinez - CTO</option>
+                            <option value="james">James Park - Investor</option>
+                            <option value="emily">Emily Rodriguez - Ex-Partner</option>
+                            <option value="david">David Kim - Competitor</option>
+                            <option value="lisa">Lisa Thompson - Assistant</option>
+                            <option value="alex">Alex Zhang - Security Chief</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>What was the murder weapon/method?</label>
+                        <select id="weapon-select" class="form-select">
+                            <option value="">-- Select Method --</option>
+                            <option value="coffee">Poisoned coffee in suite</option>
+                            <option value="wine">Poisoned wine at dinner</option>
+                            <option value="pills">Switched medication</option>
+                            <option value="injection">Lethal injection</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>What was the primary motive?</label>
+                        <select id="motive-select" class="form-select">
+                            <option value="">-- Select Motive --</option>
+                            <option value="theft">Steal AI technology</option>
+                            <option value="revenge">Personal revenge</option>
+                            <option value="money">Financial gain</option>
+                            <option value="jealousy">Professional jealousy</option>
+                            <option value="blackmail">Prevent blackmail</option>
+                        </select>
+                    </div>
+                    <button id="submit-accusation" class="primary-button" disabled>SUBMIT ACCUSATION</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Clue Detail Modal -->
+        <div id="clue-modal" class="modal">
+            <div class="modal-content">
+                <button class="close-modal">&times;</button>
+                <div id="clue-detail-content"></div>
+            </div>
+        </div>
+
+        <!-- Victory/Failure Modal -->
+        <div id="result-modal" class="modal">
+            <div class="modal-content">
+                <div id="result-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game-data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,103 @@
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f0f8ff;
+    color: #333;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+}
+
+#game-container {
+    max-width: 800px;
+    margin: auto;
+    border: 2px solid #ff4500;
+    padding: 20px;
+    background-color: #fff;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #ff4500;
+    padding-bottom: 10px;
+    color: #d9534f;
+}
+
+#timer {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.hidden {
+    display: none;
+}
+
+.module, .module-manual {
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px dashed #ccc;
+    text-align: left;
+}
+
+.module-manual h3, .module h3 {
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+.code-block {
+    background-color: #f5f5f5;
+    border: 1px solid #ddd;
+    padding: 10px;
+    margin: 15px 0;
+    white-space: pre-wrap;
+    font-size: 0.9em;
+}
+
+input[type="text"] {
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin-top: 10px;
+    width: 60%;
+}
+
+button {
+    background-color: #5cb85c;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-family: inherit;
+    margin-left: 10px;
+    border-radius: 5px;
+}
+
+button:hover {
+    background-color: #4cae4c;
+}
+
+#wire-box {
+    display: flex;
+    justify-content: space-around;
+    padding: 20px;
+}
+
+.wire {
+    width: 20%;
+    height: 50px;
+    border: 2px solid #000;
+}
+
+#wire-red { background-color: red; }
+#wire-blue { background-color: blue; }
+#wire-yellow { background-color: yellow; }
+#wire-black { background-color: black; }
+
+#symbol-grid {
+    display: flex;
+    justify-content: space-around;
+    font-size: 2em;
+}
+

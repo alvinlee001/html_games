@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mission: Impossible - Protocol Breach</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="scan-effect"></div>
+
+    <div id="game-container">
+        <header>
+            <div class="header-content">
+                <div class="imf-logo">
+                    <div class="logo-text">IMF</div>
+                    <div class="logo-subtitle">IMPOSSIBLE MISSIONS FORCE</div>
+                </div>
+                <div class="mission-status">
+                    <div class="status-label">MISSION STATUS</div>
+                    <div id="status" class="status-value">BRIEFING</div>
+                </div>
+                <div class="timer-display">
+                    <div class="timer-label">TIME REMAINING</div>
+                    <div id="timer" class="timer-value">60:00</div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content">
+            <!-- Mission Briefing -->
+            <div id="briefing" class="screen active">
+                <div class="mission-card classified">
+                    <div class="classified-stamp">TOP SECRET</div>
+                    <div class="card-header">
+                        <h2>MISSION BRIEFING</h2>
+                        <div class="clearance">CLEARANCE LEVEL: OMEGA</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="message-tape">
+                            <div class="tape-icon">🎙️</div>
+                            <div class="tape-text">
+                                <p class="voice-text">"Good morning, team."</p>
+                                <p>"Your mission, should you choose to accept it, involves recovering classified data stolen from the CIA mainframe."</p>
+                                <p>"The data is secured in a vault protected by multiple security systems. You have <strong>60 minutes</strong> before the facility activates its self-destruct sequence."</p>
+                                <p>"You'll need to breach five security protocols to access the vault."</p>
+                                <p class="emphasis">"As always, should you or any of your team be caught or killed, the Secretary will disavow any knowledge of your actions."</p>
+                                <p class="final-line">"This message will self-destruct in 5 seconds. Good luck."</p>
+                            </div>
+                        </div>
+
+                        <button id="accept-button" class="imf-button">ACCEPT MISSION</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Protocol 1: Voice Recognition -->
+            <div id="protocol-1" class="screen">
+                <div class="mission-card">
+                    <div class="card-header">
+                        <h2>PROTOCOL 01: VOICE RECOGNITION</h2>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 20%"></div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="system-display">
+                            <p class="instruction">The voice recognition system requires the mission's passphrase.</p>
+                            <br>
+                            <div class="hint-box">
+                                <p class="hint-text">HINT: This phrase appears in every Mission: Impossible briefing. It's the most iconic line from the franchise - the phrase that introduces every mission.</p>
+                            </div>
+                            <p class="instruction">Enter the exact passphrase (lowercase, no punctuation):</p>
+                        </div>
+
+                        <div class="input-section">
+                            <input type="text" id="protocol-1-input" placeholder="your mission should you choose to accept it" class="imf-input">
+                            <button onclick="checkProtocol1()" class="imf-button">SUBMIT</button>
+                        </div>
+                        <div id="protocol-1-feedback" class="feedback"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Protocol 2: Biometric Scanner -->
+            <div id="protocol-2" class="screen">
+                <div class="mission-card">
+                    <div class="card-header">
+                        <h2>PROTOCOL 02: BIOMETRIC SCANNER</h2>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 40%"></div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="system-display">
+                            <p class="instruction">Extract numbers from Ethan Hunt's agent code and sum them.</p>
+                            <div class="code-display">E7H2U9N5T3</div>
+                            <p class="hint-text">HINT: Extract: 7, 2, 9, 5, 3 → Sum them</p>
+                        </div>
+
+                        <div class="input-section">
+                            <input type="text" id="protocol-2-input" placeholder="Enter sum" class="imf-input">
+                            <button onclick="checkProtocol2()" class="imf-button">SUBMIT</button>
+                        </div>
+                        <div id="protocol-2-feedback" class="feedback"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Protocol 3: Retinal Pattern -->
+            <div id="protocol-3" class="screen">
+                <div class="mission-card">
+                    <div class="card-header">
+                        <h2>PROTOCOL 03: RETINAL PATTERN</h2>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 60%"></div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="system-display">
+                            <p class="instruction">Sequence A: RED → BLUE → GREEN → YELLOW → ?</p>
+                            <br>
+                            <p>What comes next?</p>
+                            <p>A) RED (restart)</p>
+                            <p>B) PURPLE</p>
+                            <p>C) ORANGE</p>
+                            <p>D) BLACK</p>
+                            <p class="hint-text">HINT: Think of it as a cycle that repeats.</p>
+                        </div>
+
+                        <div class="input-section">
+                            <input type="text" id="protocol-3-input" placeholder="A, B, C, or D" class="imf-input">
+                            <button onclick="checkProtocol3()" class="imf-button">SUBMIT</button>
+                        </div>
+                        <div id="protocol-3-feedback" class="feedback"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Protocol 4: Vault Code -->
+            <div id="protocol-4" class="screen">
+                <div class="mission-card">
+                    <div class="card-header">
+                        <h2>PROTOCOL 04: VAULT CODE</h2>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="system-display">
+                            <p class="instruction">Calculate the vault code using this formula:</p>
+                            <div class="formula">(30 × 7) - 1996 + 2026</div>
+                            <p class="hint-text">HINT: 30 years × 7 films = 210, then 210 - 1996 + 2026</p>
+                        </div>
+
+                        <div class="input-section">
+                            <input type="text" id="protocol-4-input" placeholder="Enter code" class="imf-input">
+                            <button onclick="checkProtocol4()" class="imf-button">SUBMIT</button>
+                        </div>
+                        <div id="protocol-4-feedback" class="feedback"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Protocol 5: Final Override -->
+            <div id="protocol-5" class="screen">
+                <div class="mission-card">
+                    <div class="card-header">
+                        <h2>PROTOCOL 05: ABORT CODE</h2>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="system-display critical">
+                            <p class="instruction">SELF-DESTRUCT ACTIVATED! Read the highlighted letters:</p>
+                            <div class="quote-display">
+                                <p>"<span class="highlight">Y</span>our mission, should you choose to accept it..."</p>
+                                <p>"This message will self-destruct in fiv<span class="highlight">E</span> seconds..."</p>
+                                <p>"<span class="highlight">S</span>hould you or any of your team be caught..."</p>
+                            </div>
+                            <p class="hint-text">HINT: Read only the highlighted letters = Y-E-S</p>
+                        </div>
+
+                        <div class="input-section">
+                            <input type="text" id="protocol-5-input" placeholder="Enter abort code" class="imf-input">
+                            <button onclick="checkProtocol5()" class="imf-button">SUBMIT</button>
+                        </div>
+                        <div id="protocol-5-feedback" class="feedback"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mission Complete -->
+            <div id="complete" class="screen">
+                <div class="mission-card success">
+                    <div class="card-header">
+                        <h2>MISSION ACCOMPLISHED</h2>
+                    </div>
+                    <div class="card-content">
+                        <div class="message-tape">
+                            <div class="tape-icon">🎙️</div>
+                            <div class="tape-text">
+                                <p>"Outstanding work, team. The data has been secured and self-destruct aborted."</p>
+                                <p class="emphasis">Mission Status: SUCCESS</p>
+                            </div>
+                        </div>
+
+                        <div class="stats">
+                            <p>Completion Time: <span id="completion-time">--:--</span></p>
+                            <p>Protocols: 5/5</p>
+                            <p>Status: ALL AGENTS ALIVE</p>
+                        </div>
+
+                        <button onclick="location.reload()" class="imf-button">NEW MISSION</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div id="alert-box" class="alert-system">
+            <div id="alert-message"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

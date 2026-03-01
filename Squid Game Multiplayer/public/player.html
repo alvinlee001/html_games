@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Player View - Squid Game</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/player.css">
+</head>
+<body>
+    <!-- Lobby Screen -->
+    <div id="lobby-screen" class="screen active">
+        <div class="lobby-content">
+            <div class="symbols">○ △ □</div>
+            <h1>WELCOME TO SQUID GAME</h1>
+            <div class="player-card">
+                <div class="player-name" id="playerNameDisplay"></div>
+                <div class="player-lives">
+                    <span class="label">Lives:</span>
+                    <span class="hearts" id="livesDisplay">♥♥♥</span>
+                </div>
+            </div>
+            <div class="waiting-box">
+                <p class="status-text">⏳ Waiting for game to start...</p>
+                <p class="player-count"><span id="playerCount">0</span>/22 players joined</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+        <div class="game-header">
+            <div class="player-info">
+                <span id="playerNameHeader"></span>
+                <span class="lives" id="livesHeader">♥♥♥</span>
+            </div>
+            <div class="game-info">
+                <span class="game-number">Game <span id="gameNumber">1</span>/6</span>
+            </div>
+        </div>
+
+        <div id="game-content" class="game-content">
+            <!-- Game-specific content loaded here -->
+        </div>
+    </div>
+
+    <!-- Elimination Screen -->
+    <div id="eliminated-screen" class="screen">
+        <div class="eliminated-content">
+            <div class="skull">💀</div>
+            <h1>YOU HAVE BEEN ELIMINATED</h1>
+            <p id="eliminationReason" class="reason"></p>
+            <div class="final-stats">
+                <p>Games Survived: <span id="gamesCompleted">0</span></p>
+                <p>Final Score: <span id="finalScore">0</span></p>
+            </div>
+            <p class="message">Thank you for playing!</p>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/socket-client.js"></script>
+    <script src="/js/player-game.js"></script>
+</body>
+</html>
+

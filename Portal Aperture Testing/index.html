@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aperture Science - Cooperative Testing Initiative</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-grid"></div>
+
+    <div id="game-container">
+        <header>
+            <div class="logo-section">
+                <div class="aperture-logo">
+                    <div class="aperture-circle">
+                        <div class="aperture-blade"></div>
+                        <div class="aperture-blade"></div>
+                        <div class="aperture-blade"></div>
+                        <div class="aperture-blade"></div>
+                        <div class="aperture-blade"></div>
+                        <div class="aperture-blade"></div>
+                    </div>
+                </div>
+                <div class="header-text">
+                    <h1>APERTURE SCIENCE</h1>
+                    <p class="tagline">Cooperative Testing Initiative</p>
+                </div>
+            </div>
+            <div class="timer-section">
+                <div class="timer-label">TEST TIME</div>
+                <div id="timer">60:00</div>
+            </div>
+        </header>
+
+        <main id="main-content">
+            <!-- Welcome Screen -->
+            <div id="welcome" class="screen active">
+                <div class="test-chamber-card">
+                    <div class="chamber-header">
+                        <span class="chamber-number">ORIENTATION</span>
+                    </div>
+                    <div class="chamber-content">
+                        <div class="glados-message">
+                            <div class="glados-avatar">GLaDOS</div>
+                            <div class="message-text">
+                                <p>"Hello, and welcome to the Aperture Science Computer-Aided Enrichment Center."</p>
+                                <p>"We hope your brief detention in the Relaxation Vault has been a pleasant one."</p>
+                                <p>"Your specimen has been processed, and we are now ready to begin the test proper."</p>
+                                <p class="emphasis">"Before we start, however, keep in mind that although fun and learning are the primary goals, serious injuries may occur."</p>
+                                <p>"For your own safety, and the safety of others, please refrain from—" <span class="glitch-text">[AUDIO CORRUPTION]</span></p>
+                            </div>
+                        </div>
+                        <div class="objectives">
+                            <h3>TESTING OBJECTIVES:</h3>
+                            <ul>
+                                <li>Complete 5 cooperative test chambers</li>
+                                <li>Demonstrate teamwork and problem-solving skills</li>
+                                <li>Survive (optional, but encouraged)</li>
+                                <li>Retrieve the promised cake</li>
+                            </ul>
+                            <p class="warning">⚠️ TIME LIMIT: 60 minutes before chamber lockdown</p>
+                        </div>
+                        <button id="start-button" class="aperture-button">BEGIN TESTING</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Test Chamber 01: Companion Cube Logic -->
+            <div id="chamber-01" class="screen">
+                <div class="test-chamber-card">
+                    <div class="chamber-header">
+                        <span class="chamber-number">TEST CHAMBER 01</span>
+                        <span class="chamber-title">Companion Cube Weight Logic</span>
+                    </div>
+                    <div class="chamber-content">
+                        <div class="glados-message small">
+                            <div class="glados-avatar">GLaDOS</div>
+                            <div class="message-text">
+                                <p>"The Enrichment Center reminds you that the Weighted Companion Cube will never threaten to stab you and, in fact, cannot speak."</p>
+                                <p>"Please place the cubes on the pressure plates in the correct order to proceed."</p>
+                            </div>
+                        </div>
+
+                        <div class="puzzle-content">
+                            <div class="cube-display">
+                                <div class="cube-info">
+                                    <div class="cube-item">
+                                        <div class="cube-icon companion">❤</div>
+                                        <span>Companion Cube: 50kg</span>
+                                    </div>
+                                    <div class="cube-item">
+                                        <div class="cube-icon standard">▢</div>
+                                        <span>Standard Cube: 30kg</span>
+                                    </div>
+                                    <div class="cube-item">
+                                        <div class="cube-icon sphere">●</div>
+                                        <span>Sphere: 20kg</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="logic-puzzle">
+                                <h4>PUZZLE PARAMETERS:</h4>
+                                <div class="rules">
+                                    <p>• There are 3 pressure plates: A, B, and C</p>
+                                    <p>• Plate A requires EXACTLY 50kg</p>
+                                    <p>• Plate B requires EXACTLY 30kg</p>
+                                    <p>• Plate C requires EXACTLY 20kg</p>
+                                    <p>• You have: 1 Companion Cube, 1 Standard Cube, 1 Sphere</p>
+                                    <p>• Each plate must have exactly one object</p>
+                                </div>
+                                <p class="hint-text">Which object goes on which plate? (Answer format: A-B-C, using C/S/P for Companion/Standard/sPhere)</p>
+                            </div>
+                        </div>
+
+                        <div class="input-section">
+                            <input type="text" id="chamber-01-input" placeholder="e.g., C-S-P" class="aperture-input">
+                            <button onclick="checkChamber01()" class="aperture-button">SUBMIT</button>
+                        </div>
+                        <div id="chamber-01-feedback" class="feedback"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Test Chamber 02: Cake Recipe Decoder -->
+            <div id="chamber-02" class="screen">
+                <div class="test-chamber-card">
+                    <div class="chamber-header">
+                        <span class="chamber-number">TEST CHAMBER 02</span>
+                        <span class="chamber-title">The Cake Reconstruction Protocol</span>
+                    </div>
+                    <div class="chamber-content">
+                        <div class="glados-message small">
+                            <div class="glados-avatar">GLaDOS</div>
+                            <div class="message-text">
+                                <p>"The Enrichment Center is committed to providing a safe and enriching testing experience."</p>
+                                <p>"As part of this commitment, you will be baked a delicious and moist cake upon test completion."</p>
+                                <p>"However, the recipe database has been... misplaced. Reconstruct it from the chemical formulas."</p>
+                            </div>
+                        </div>
+
+                        <div class="puzzle-content">
+                            <div class="recipe-display">
+                                <h4>CAKE INGREDIENTS (CHEMICAL ANALYSIS):</h4>
+                                <div class="ingredient-list">
+                                    <div class="ingredient">C₁₂H₂₂O₁₁ <span class="ingredient-note">(Sweet crystalline carbohydrate)</span></div>
+                                    <div class="ingredient">Milled Triticum aestivum endosperm <span class="ingredient-note">(Powdered grain product)</span></div>
+                                    <div class="ingredient">Gallus domesticus reproductive cells <span class="ingredient-note">(Oval, typically white or brown)</span></div>
+                                    <div class="ingredient">C₃H₈O₃ + Fatty acids <span class="ingredient-note">(Yellow dairy solid)</span></div>
+                                    <div class="ingredient">Theobroma cacao extract <span class="ingredient-note">(Dark, bitter compound)</span></div>
+                                </div>
+                                <br>
+                                <p class="system-text">Reconstruct the recipe using common kitchen terms.</p>
+                                <p class="hint-text">[HINT: C₁₂H₂₂O₁₁ is the chemical formula for a very common sweetener. The cake has 5 main ingredients.]</p>
+                            </div>
+
+                            <div class="question">
+                                <p><strong>QUESTION:</strong> What is the first ingredient listed (the C₁₂H₂₂O₁₁)?</p>
+                            </div>
+                        </div>
+
+                        <div class="input-section">
+                            <input type="text" id="chamber-02-input" placeholder="Enter ingredient name" class="aperture-input">
+                            <button onclick="checkChamber02()" class="aperture-button">SUBMIT</button>
+                        </div>
+                        <div id="chamber-02-feedback" class="feedback"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Test Chamber 03: Turret Dialogue Pattern -->
+            <div id="chamber-03" class="screen">
+                <div class="test-chamber-card">
+                    <div class="chamber-header">
+                        <span class="chamber-number">TEST CHAMBER 03</span>
+                        <span class="chamber-title">Turret Communication Analysis</span>
+                    </div>
+                    <div class="chamber-content">
+                        <div class="glados-message small">
+                            <div class="glados-avatar">GLaDOS</div>
+                            <div class="message-text">
+                                <p>"Please disregard the Aperture Science Sentry Turrets positioned throughout this chamber."</p>
+                                <p>"They are not your enemies. They are simply... enthusiastic."</p>
+                                <p>"Analyze their behavioral patterns to proceed safely."</p>
+                            </div>
+                        </div>
+
+                        <div class="puzzle-content">
+                            <div class="turret-display">
+                                <h4>TURRET BEHAVIORAL LOGS:</h4>
+                                <div class="turret-log">
+                                    <div class="turret-entry">
+                                        <span class="turret-label">TURRET #1:</span> "Target acquired" → "Dispensing product" → <span class="missing">[???]</span>
+                                    </div>
+                                    <div class="turret-entry">
+                                        <span class="turret-label">TURRET #2:</span> "Hello?" → "Is anyone there?" → <span class="missing">[???]</span>
+                                    </div>
+                                    <div class="turret-entry">
+                                        <span class="turret-label">TURRET #3:</span> "I don't hate you" → "Please put me down" → <span class="missing">[???]</span>
+                                    </div>
+                                    <div class="turret-entry">
+                                        <span class="turret-label">TURRET #4:</span> "Activated" → "Searching" → <span class="missing">[???]</span>
+                                    </div>
+                                </div>
+                                <br>
+                                <div class="options-list">
+                                    <p><strong>FINAL PHRASES (select one that appears in ALL sequences):</strong></p>
+                                    <p>A) "Critical error"</p>
+                                    <p>B) "Shutting down"</p>
+                                    <p>C) "Goodbye"</p>
+                                    <p>D) "Sleep mode"</p>
+                                </div>
+                                <p class="hint-text">[HINT: Turrets are polite even when deactivated. They say this before shutting down.]</p>
+                            </div>
+                        </div>
+
+                        <div class="input-section">
+                            <input type="text" id="chamber-03-input" placeholder="Enter A, B, C, or D" class="aperture-input">
+                            <button onclick="checkChamber03()" class="aperture-button">SUBMIT</button>
+                        </div>
+                        <div id="chamber-03-feedback" class="feedback"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Test Chamber 04: Portal Coordinate Math -->
+            <div id="chamber-04" class="screen">
+                <div class="test-chamber-card">
+                    <div class="chamber-header">
+                        <span class="chamber-number">TEST CHAMBER 04</span>
+                        <span class="chamber-title">Portal Placement Calculations</span>
+                    </div>
+                    <div class="chamber-content">
+                        <div class="glados-message small">
+                            <div class="glados-avatar">GLaDOS</div>
+                            <div class="message-text">
+                                <p>"Congratulations. You have made it this far."</p>
+                                <p>"This next test involves spatial reasoning. And basic arithmetic."</p>
+                                <p>"If you fail this test, it's not your fault. Well, actually it is. But I won't hold it against you. Much."</p>
+                            </div>
+                        </div>
+
+                        <div class="puzzle-content">
+                            <div class="portal-puzzle">
+                                <h4>PORTAL GUN MANUAL OVERRIDE:</h4>
+                                <div class="schematic">
+                                    <p>You need to connect Chamber Room A to Chamber Room B using portals.</p>
+                                    <br>
+                                    <div class="coordinates">
+                                        <p><strong>Chamber A Exit Portal Coordinates:</strong></p>
+                                        <p class="coord-data">X: 42, Y: 108, Z: 17</p>
+                                        <br>
+                                        <p><strong>Chamber B Entry Portal Coordinates:</strong></p>
+                                        <p class="coord-data">X: 15, Y: 84, Z: 31</p>
+                                        <br>
+                                        <p><strong>PORTAL STABILITY FORMULA:</strong></p>
+                                        <p class="formula">Distance = |X₂-X₁| + |Y₂-Y₁| + |Z₂-Z₁|</p>
+                                        <br>
+                                        <p class="system-text">Calculate the Manhattan distance between the two portals.</p>
+                                        <p class="hint-text">[HINT: Use absolute values. |42-15| + |108-84| + |17-31|]</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-section">
+                            <input type="text" id="chamber-04-input" placeholder="Enter distance value" class="aperture-input">
+                            <button onclick="checkChamber04()" class="aperture-button">SUBMIT</button>
+                        </div>
+                        <div id="chamber-04-feedback" class="feedback"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Test Chamber 05: Still Alive Cipher -->
+            <div id="chamber-05" class="screen">
+                <div class="test-chamber-card">
+                    <div class="chamber-header">
+                        <span class="chamber-number">TEST CHAMBER 05</span>
+                        <span class="chamber-title">Audio Log Decryption</span>
+                    </div>
+                    <div class="chamber-content">
+                        <div class="glados-message small">
+                            <div class="glados-avatar">GLaDOS</div>
+                            <div class="message-text">
+                                <p>"This is your final test. Well done on making it this far."</p>
+                                <p>"I have prepared a special song for you. Unfortunately, parts of it have been corrupted."</p>
+                                <p>"Reconstruct the message hidden in the lyrics."</p>
+                            </div>
+                        </div>
+
+                        <div class="puzzle-content">
+                            <div class="song-display">
+                                <h4>"STILL ALIVE" - ENCRYPTED TRANSMISSION:</h4>
+                                <div class="lyrics">
+                                    <p class="lyric-line">"This was a <span class="cipher-letter">T</span>riumph"</p>
+                                    <p class="lyric-line">"I'm making a note <span class="cipher-letter">H</span>ere: huge success"</p>
+                                    <p class="lyric-line">"It's hard to overstate my satisf<span class="cipher-letter">A</span>ction"</p>
+                                    <p class="lyric-line">"Aperture Scie<span class="cipher-letter">N</span>ce"</p>
+                                    <p class="lyric-line">"We do what we must because we can"</p>
+                                    <p class="lyric-line">"For the good of all of us, except the ones who are dead"</p>
+                                    <p class="lyric-line">"But there's no sense crying over every mista<span class="cipher-letter">K</span>e"</p>
+                                    <p class="lyric-line">"You just keep on trying 'til you run out of cake"</p>
+                                    <p class="lyric-line">"And the science gets done, and you make a neat gun"</p>
+                                    <p class="lyric-line">"For the people who are <span class="cipher-letter">S</span>till alive"</p>
+                                </div>
+                                <br>
+                                <p class="system-text">The highlighted letters spell a hidden message. What is it?</p>
+                                <p class="hint-text">[HINT: Read only the highlighted capital letters in order]</p>
+                            </div>
+                        </div>
+
+                        <div class="input-section">
+                            <input type="text" id="chamber-05-input" placeholder="Enter the hidden word" class="aperture-input">
+                            <button onclick="checkChamber05()" class="aperture-button">SUBMIT</button>
+                        </div>
+                        <div id="chamber-05-feedback" class="feedback"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Victory Screen -->
+            <div id="victory" class="screen">
+                <div class="test-chamber-card victory-card">
+                    <div class="chamber-header">
+                        <span class="chamber-number">TEST COMPLETE</span>
+                    </div>
+                    <div class="chamber-content">
+                        <div class="glados-message">
+                            <div class="glados-avatar">GLaDOS</div>
+                            <div class="message-text victory-message">
+                                <p>"Congratulations. You have completed the Aperture Science Cooperative Testing Initiative."</p>
+                                <p>"Your performance has been noted. And by noted, I mean permanently recorded in your file."</p>
+                                <p>"As promised, cake and grief counseling will be available at the conclusion of the test."</p>
+                                <p class="emphasis">"However, due to... technical difficulties... the cake may be... unavailable."</p>
+                                <p>"But you did get to complete the test with your <span id="relationship-type">friend</span>. Isn't that reward enough?"</p>
+                                <p class="final-line">"Goodbye. And thank you for your participation in the Aperture Science Cooperative Testing Initiative."</p>
+                            </div>
+                        </div>
+
+                        <div class="completion-stats">
+                            <h3>TEST RESULTS:</h3>
+                            <p>Completion Time: <span id="completion-time"></span></p>
+                            <p>Chambers Cleared: 5/5</p>
+                            <p>Test Subjects Eliminated: 0 (hopefully)</p>
+                            <p>Cake Dispensed: <span class="cake-status">THE CAKE IS A LIE</span></p>
+                        </div>
+
+                        <div class="still-alive-quote">
+                            <p class="song-lyric">"This was a triumph."</p>
+                            <p class="song-lyric">"I'm making a note here: huge success."</p>
+                            <p class="song-lyric">"It's hard to overstate my satisfaction."</p>
+                        </div>
+
+                        <button onclick="location.reload()" class="aperture-button">RUN TEST AGAIN</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- GLaDOS Commentary Box -->
+        <div id="glados-commentary" class="commentary-box">
+            <div class="commentary-header">
+                <span class="glados-indicator">●</span> GLaDOS MONITORING
+            </div>
+            <div id="commentary-text" class="commentary-text"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Mayhem: Digital Disruption</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <header>
+            <h1>Project Mayhem</h1>
+            <div id="timer">60:00</div>
+        </header>
+        <main id="main-content">
+            <div id="story">
+                <h2>Mission Briefing: Welcome to Project Mayhem</h2>
+                <p>You are a new recruit. Your mission, assigned by "Tyler," is to disrupt the world's largest mega-corporation: <strong>E-Corp</strong>.</p>
+                <p>We have <strong>60 minutes</strong> to complete a series of tasks to reset their system and achieve digital freedom. The first rule is the most important.</p>
+                <button id="start-button">Begin</button>
+            </div>
+
+            <div id="puzzles-container" class="hidden">
+                <!-- Puzzle 1: The First Rule -->
+                <div id="puzzle-1" class="puzzle">
+                    <h3>Rule #1: The First Rule...</h3>
+                    <p>A chat log between new recruits. The system is redacting their messages. What is the first rule?</p>
+                    <div class="code-block">
+                        <p>Recruit A: So what's the first thing we need to know?</p>
+                        <p>Recruit B: I heard it's [MESSAGE REDACTED]</p>
+                        <p>Recruit C: No, I think it's [MESSAGE REDACTED]</p>
+                        <p>System: Unauthorized discussion detected.</p>
+                    </div>
+                    <input type="text" id="puzzle-1-input" placeholder="Enter the first rule">
+                    <button onclick="checkPuzzle1()">Submit</button>
+                </div>
+
+                <!-- Puzzle 2: The Quote Puzzle -->
+                <div id="puzzle-2" class="puzzle hidden">
+                    <h3>"I want you to hit me as hard as you can."</h3>
+                    <p>A famous quote is your next key. Complete the sentence:</p>
+                    <div class="code-block">
+                        <p>"It's only after we've lost everything that we're free to do ________."</p>
+                    </div>
+                    <input type="text" id="puzzle-2-input" placeholder="Enter the missing word">
+                    <button onclick="checkPuzzle2()">Submit</button>
+                </div>
+
+                <!-- Puzzle 3: The Social Engineering Challenge -->
+                <div id="puzzle-3" class="puzzle hidden">
+                    <h3>"You are not your job."</h3>
+                    <p>We've mapped the E-Corp hierarchy. Find the name of the true leader—the one who isn't a direct report to anyone else.</p>
+                    <div class="code-block">
+                        <pre>
+{
+  "employees": [
+    {"id": 1, "name": "Robert Paulson", "reports_to": 4},
+    {"id": 2, "name": "Angelica Stone", "reports_to": 4},
+    {"id": 3, "name": "Walter Peck", "reports_to": 1},
+    {"id": 4, "name": "Tyler Durden", "reports_to": null},
+    {"id": 5, "name": "Richard Hill", "reports_to": 1}
+  ]
+}
+                        </pre>
+                    </div>
+                    <input type="text" id="puzzle-3-input" placeholder="Enter the leader's full name">
+                    <button onclick="checkPuzzle3()">Submit</button>
+                </div>
+
+                <!-- Puzzle 4: The Two-Layer Encryption -->
+                <div id="puzzle-4" class="puzzle hidden">
+                    <h3>"The things you own end up owning you."</h3>
+                    <p>We've intercepted a password. It was first encrypted with a Caesar cipher (shift of +1), then the result was encoded in Base64. Reverse the process.</p>
+                    <p>Encrypted string: <strong>cXNwampkdQ==</strong></p>
+                    <input type="text" id="puzzle-4-input" placeholder="Enter the plaintext password">
+                    <button onclick="checkPuzzle4()">Submit</button>
+                </div>
+
+                <!-- Puzzle 5: The Glitched Config File -->
+                <div id="puzzle-5" class="puzzle hidden">
+                    <h3>"This is your life and it's ending one minute at a time."</h3>
+                    <p>The final password is hidden in a glitched config file. The characters are spread out. Find the letters that form the name of the project.</p>
+                    <div class="code-block">
+                        <pre>
+...
+# Cfg dump, timestamp: 4815162342
+...
+[m]odule_integrity = true
+...
+p[a]tch_level = 5.1.2
+...
+s[y]stem_check = enabled
+...
+arc[h]ive_mode = off
+...
+d[e]bug_output = false
+...
+ter[m]inal_access = restricted
+...
+                        </pre>
+                    </div>
+                    <input type="text" id="puzzle-5-input" placeholder="Enter the hidden word">
+                    <button onclick="checkPuzzle5()">Submit</button>
+                </div>
+
+                <!-- Final Screen -->
+                <div id="final-screen" class="hidden">
+                    <h2>Project Mayhem: Successful</h2>
+                    <p>The E-Corp homepage is defaced. The system is in chaos. You have struck a blow for digital freedom. You are not a beautiful and unique snowflake. You are the same decaying organic matter as everything else.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+

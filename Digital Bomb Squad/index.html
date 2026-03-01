@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Bomb Squad - Defuser</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <header>
+            <h1>Logic Bomb Defusal Interface</h1>
+            <div id="timer">60:00</div>
+        </header>
+        <main id="main-content">
+            <div id="intro">
+                <h2>WARNING: LOGIC BOMB DETECTED</h2>
+                <p>A rogue AI has planted a logic bomb on this server. It will detonate in 60 minutes, wiping all data. You are the "Defuser." Your team has the manual, but they can't see this screen. Describe each module to them precisely to get the defusal codes.</p>
+                <button id="start-button">Begin Defusal</button>
+            </div>
+
+            <div id="modules-container" class="hidden">
+                <!-- Module 1: The Wire Box -->
+                <div id="module-1" class="module">
+                    <h3>Module 1: Wire Box</h3>
+                    <div id="wire-box">
+                        <div class="wire" id="wire-red"></div>
+                        <div class="wire" id="wire-blue"></div>
+                        <div class="wire" id="wire-yellow"></div>
+                        <div class="wire" id="wire-black"></div>
+                    </div>
+                    <p>Which wire do you cut?</p>
+                    <input type="text" id="module-1-input" placeholder="Enter wire color">
+                    <button onclick="checkModule1()">Cut</button>
+                </div>
+
+                <!-- Module 2: The Symbol Grid -->
+                <div id="module-2" class="module hidden">
+                    <h3>Module 2: Symbol Grid</h3>
+                    <div id="symbol-grid">
+                        <div class="symbol">★</div>
+                        <div class="symbol">§</div>
+                        <div class="symbol">¶</div>
+                        <div class="symbol">©</div>
+                    </div>
+                    <p>Enter the symbols in the correct order.</p>
+                    <input type="text" id="module-2-input" placeholder="e.g., ©★§¶">
+                    <button onclick="checkModule2()">Submit</button>
+                </div>
+
+                <!-- Module 3: The Password -->
+                <div id="module-3" class="module hidden">
+                    <h3>Module 3: Password</h3>
+                    <p>The manual contains a list of possible passwords. Your team must tell you which one to use.</p>
+                    <div class="code-block">
+                        <p>Clue for your team: The password is related to a fundamental concept of the web.</p>
+                    </div>
+                    <input type="text" id="module-3-input" placeholder="Enter password">
+                    <button onclick="checkModule3()">Submit</button>
+                </div>
+
+                <!-- Final Screen -->
+                <div id="final-screen" class="hidden">
+                    <h2>Bomb Defused!</h2>
+                    <p>All modules have been successfully disarmed. The server is safe. You did it!</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+

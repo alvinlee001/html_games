@@ -1,0 +1,330 @@
+/* Game Master Dashboard Styles */
+
+.dashboard {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-header {
+    background: linear-gradient(135deg, #8b0000 0%, #dc2626 100%);
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #fbbf24;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.dashboard-header h1 {
+    font-size: 2rem;
+    color: white;
+    margin: 0;
+}
+
+.session-info {
+    color: #fbbf24;
+    font-size: 0.9rem;
+    margin-top: 0.3rem;
+}
+
+.phase-display {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 0.8rem 1.5rem;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fbbf24;
+}
+
+.dashboard-content {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    overflow-y: auto;
+}
+
+.panel {
+    background: var(--bg-medium);
+    padding: 1.5rem;
+    border-radius: 15px;
+    border: 2px solid var(--squid-teal);
+    overflow-y: auto;
+}
+
+.panel h2 {
+    color: var(--squid-pink);
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--squid-teal);
+}
+
+.panel h3 {
+    color: var(--squid-teal);
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+/* Players Panel */
+.players-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+}
+
+.player-card-master {
+    background: var(--bg-dark);
+    padding: 1rem;
+    border-radius: 10px;
+    border: 2px solid var(--squid-green);
+}
+
+.player-card-master.dead {
+    opacity: 0.5;
+    border-color: var(--squid-red);
+}
+
+.player-card-master .name {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: var(--squid-teal);
+}
+
+.player-card-master .lives {
+    font-size: 1.3rem;
+    color: var(--squid-red);
+}
+
+.player-card-master .score {
+    font-size: 0.9rem;
+    color: var(--text-gray);
+    margin-top: 0.3rem;
+}
+
+.eliminated-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.eliminated-badge {
+    background: rgba(239, 68, 68, 0.2);
+    border: 1px solid var(--squid-red);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+/* Controls Panel */
+.control-section {
+    margin-bottom: 2rem;
+}
+
+.status-box {
+    background: var(--bg-dark);
+    padding: 1rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+
+.status-box p {
+    margin: 0.5rem 0;
+    font-size: 1.1rem;
+}
+
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.btn {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: inherit;
+}
+
+.btn-start {
+    background: var(--squid-green);
+    color: white;
+}
+
+.btn-next {
+    background: var(--squid-teal);
+    color: var(--bg-dark);
+}
+
+.btn-pause {
+    background: #f59e0b;
+    color: white;
+}
+
+.btn-reset {
+    background: var(--squid-red);
+    color: white;
+}
+
+.btn-announce {
+    background: #6366f1;
+    color: white;
+}
+
+.btn-teams {
+    background: #8b5cf6;
+    color: white;
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.game-data-box {
+    background: var(--bg-dark);
+    padding: 1rem;
+    border-radius: 10px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.empty-state {
+    color: var(--text-gray);
+    text-align: center;
+    padding: 1rem;
+}
+
+/* Stats Panel */
+.stat-card {
+    background: var(--bg-dark);
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.stat-label {
+    color: var(--text-gray);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.stat-value {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--squid-pink);
+}
+
+.leaderboard {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.leaderboard-item {
+    background: var(--bg-dark);
+    padding: 0.8rem;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.leaderboard-item .rank {
+    font-weight: 900;
+    color: #fbbf24;
+    margin-right: 0.5rem;
+}
+
+.leaderboard-item .name {
+    flex: 1;
+}
+
+.leaderboard-item .score {
+    font-weight: 700;
+    color: var(--squid-green);
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--bg-medium);
+    padding: 2rem;
+    border-radius: 15px;
+    border: 3px solid var(--squid-teal);
+    max-width: 500px;
+    width: 90%;
+}
+
+.modal-content h2 {
+    margin-bottom: 1rem;
+    color: var(--squid-pink);
+}
+
+.modal-content textarea {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid var(--bg-light);
+    border-radius: 10px;
+    background: var(--bg-dark);
+    color: var(--text-light);
+    font-family: inherit;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn-primary {
+    background: var(--squid-green);
+    color: white;
+}
+
+.btn-secondary {
+    background: var(--bg-light);
+    color: var(--text-light);
+}
+
+/* Responsive */
+@media (max-width: 1400px) {
+    .dashboard-content {
+        grid-template-columns: 1fr;
+    }
+
+    .players-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+}
+

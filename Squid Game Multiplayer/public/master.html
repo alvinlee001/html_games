@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Master Dashboard - Squid Game</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/master.css">
+</head>
+<body>
+    <div class="dashboard">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h1>🦑 SQUID GAME - GAME MASTER</h1>
+                <p class="session-info">Session: <span id="sessionId">Loading...</span></p>
+            </div>
+            <div class="header-right">
+                <div class="phase-display">
+                    Phase: <span id="currentPhase">LOBBY</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <!-- Left Panel: Players List -->
+            <div class="panel players-panel">
+                <h2>👥 PLAYERS (<span id="playerCount">0</span>/22)</h2>
+                <div id="playersList" class="players-grid"></div>
+
+                <h3 style="margin-top: 2rem;">💀 ELIMINATED (<span id="eliminatedCount">0</span>)</h3>
+                <div id="eliminatedList" class="eliminated-list"></div>
+            </div>
+
+            <!-- Center Panel: Game Controls -->
+            <div class="panel controls-panel">
+                <h2>🎮 GAME CONTROLS</h2>
+
+                <div class="control-section">
+                    <h3>Game Status</h3>
+                    <div class="status-box">
+                        <p>Current Game: <strong id="currentGameDisplay">Lobby</strong></p>
+                        <p>Players Alive: <strong id="aliveCount">0</strong></p>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>Actions</h3>
+                    <div class="button-group">
+                        <button id="startGameBtn" class="btn btn-start" onclick="startGame()">
+                            START GAME 1
+                        </button>
+                        <button id="nextPhaseBtn" class="btn btn-next" onclick="nextPhase()" disabled>
+                            NEXT GAME
+                        </button>
+                        <button class="btn btn-pause" onclick="pauseGame()">
+                            PAUSE
+                        </button>
+                        <button class="btn btn-reset" onclick="resetGame()">
+                            RESET SESSION
+                        </button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>Quick Actions</h3>
+                    <div class="button-group">
+                        <button class="btn btn-announce" onclick="showAnnouncement()">
+                            MAKE ANNOUNCEMENT
+                        </button>
+                        <button class="btn btn-teams" onclick="formTeams()">
+                            FORM TEAMS
+                        </button>
+                        <button class="btn btn-teams" onclick="endFinalGame()" style="background: #fbbf24;">
+                            🏆 END FINAL GAME
+                        </button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>Game Data</h3>
+                    <div id="gameData" class="game-data-box">
+                        <p class="empty-state">No game data yet</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Live Stats -->
+            <div class="panel stats-panel">
+                <h2>📊 LIVE STATS</h2>
+
+                <div class="stat-card">
+                    <div class="stat-label">Average Lives</div>
+                    <div class="stat-value" id="avgLives">3.0</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Total Score</div>
+                    <div class="stat-value" id="totalScore">0</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Games Completed</div>
+                    <div class="stat-value" id="gamesCompleted">0/6</div>
+                </div>
+
+                <h3 style="margin-top: 2rem;">🏆 LEADERBOARD</h3>
+                <div id="leaderboard" class="leaderboard"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Announcement Modal -->
+    <div id="announcementModal" class="modal">
+        <div class="modal-content">
+            <h2>📢 Make Announcement</h2>
+            <textarea id="announcementText" placeholder="Type announcement..." rows="4"></textarea>
+            <div class="modal-actions">
+                <button class="btn btn-primary" onclick="sendAnnouncement()">SEND</button>
+                <button class="btn btn-secondary" onclick="closeModal()">CANCEL</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/master-control.js"></script>
+</body>
+</html>
+
